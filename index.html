@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b2825">
+    <meta name="description" content="مواقيت الصلاة للمدن المصرية، مع مواعيد دقيقة وتاريخ هجري وعدّ تنازلي للصلاة القادمة.">
+    <title>مواقيت — صلاتك في وقتها</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/x-icon" sizes="32x32" href="favicon.ico">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="masthead">
+        <a class="brand" href="./" aria-label="مواقيت، الصفحة الرئيسية">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none">
+              <path d="M24 4.5 28.1 15.9 40 12l-3.9 11.9L47.5 28 36.1 32.1 40 44l-12-3.9L24 51.5l-4.1-11.4L8 44l3.9-11.9L.5 28l11.4-4.1L8 12l11.9 3.9L24 4.5Z" transform="translate(0 -4)" fill="currentColor" opacity=".18"/>
+              <path d="M31.7 11.2a14 14 0 1 0 5.1 24.2 15.7 15.7 0 0 1-5.1-24.2Z" fill="currentColor"/>
+              <circle cx="31.5" cy="14" r="2" fill="#d8bd7d"/>
+            </svg>
+          </span>
+          <span class="brand-type">
+            <strong>مواقيت</strong>
+            <span>صلاتك في وقتها</span>
+          </span>
+        </a>
+
+        <div class="header-context">
+          <span class="today-label" id="today-label">اليوم في مصر</span>
+          <span class="header-divider" aria-hidden="true"></span>
+          <span class="header-location">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18s6-5.1 6-10A6 6 0 1 0 4 8c0 4.9 6 10 6 10Z"/><circle cx="10" cy="8" r="2"/></svg>
+            <span id="header-city">القاهرة</span>
+          </span>
+        </div>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="تفعيل الوضع الداكن">◐</button>
+      </header>
+
+      <nav class="main-nav" aria-label="التنقل في التطبيق"><a href="#home">الرئيسية</a><a href="#prayer-guide">دليل الصلاة</a><a href="#purification">الطهارة</a><a href="#recitations">أذكار الصلاة</a><a href="#adhkar">الأذكار</a><a href="#quran-reader-title">القرآن</a></nav>
+
+      <main id="home">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-ornament hero-ornament-one" aria-hidden="true"></div>
+          <div class="hero-ornament hero-ornament-two" aria-hidden="true"></div>
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> يومك على إيقاع الصلاة</p>
+            <h1 id="hero-title">السكينة تبدأ<br><span>من موعدها.</span></h1>
+            <p class="hero-description">مواقيت الصلاة في <strong id="hero-city">القاهرة</strong>، لتكون أقرب إلى لحظاتك الهادئة.</p>
+            <div class="date-pills" aria-label="تاريخ اليوم">
+              <span class="date-pill"><span class="pill-dot" aria-hidden="true"></span><span id="gregorian-date">جارٍ تحميل التاريخ</span></span>
+              <span class="date-pill date-pill-muted"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2v14M3.5 5.5h11M4.5 12h9"/></svg><span id="hijri-date">—</span></span>
+            </div>
+          </div>
+
+          <section class="next-card" aria-labelledby="next-heading">
+            <div class="next-card-top">
+              <span class="next-kicker"><span class="live-indicator" aria-hidden="true"></span><span id="next-heading">الصلاة القادمة</span></span>
+              <span class="next-card-mark" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none"><path d="M24 5v8m0 22v8M5 24h8m22 0h8M10.6 10.6l5.7 5.7m15.4 15.4 5.7 5.7m0-26.8-5.7 5.7m-15.4 15.4-5.7 5.7" stroke="currentColor" stroke-width="1.3"/><circle cx="24" cy="24" r="11.5" stroke="currentColor" stroke-width="1.3"/><path d="M18.5 26a6 6 0 0 0 11 0" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+              </span>
+            </div>
+            <div class="next-prayer-info" aria-live="polite">
+              <div>
+                <span class="next-prayer-name" id="next-prayer-name">—</span>
+                <span class="next-prayer-hint" id="next-prayer-hint">نحدّث مواقيت الصلاة الآن</span>
+              </div>
+              <time class="next-prayer-time" id="next-prayer-time">--:--</time>
+            </div>
+            <div class="card-rule" aria-hidden="true"><span></span></div>
+            <div class="countdown-area">
+              <div class="countdown-label" id="countdown-label">الوقت المتبقي</div>
+              <div class="countdown" id="countdown" aria-label="الوقت المتبقي للصلاة القادمة" aria-live="off">
+                <span class="countdown-unit"><b id="count-hours">--</b><small>ساعة</small></span>
+                <i aria-hidden="true">:</i>
+                <span class="countdown-unit"><b id="count-minutes">--</b><small>دقيقة</small></span>
+                <i aria-hidden="true">:</i>
+                <span class="countdown-unit"><b id="count-seconds">--</b><small>ثانية</small></span>
+              </div>
+              <p class="countdown-note" id="countdown-note">نسأل الله لك يومًا مطمئنًا</p>
+            </div>
+          </section>
+        </section>
+
+        <section class="controls-panel" aria-label="إعدادات مواقيت الصلاة">
+          <div class="control-group city-control">
+            <label for="governorate-select">
+              <span class="control-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s7-6 7-12a7 7 0 1 0-14 0c0 6 7 12 7 12Z"/><circle cx="12" cy="9" r="2.4"/></svg></span>
+              <span><small>المحافظة</small><b>اختاري محافظتك</b></span>
+            </label>
+            <span class="select-wrap">
+              <select id="governorate-select" aria-label="اختاري المحافظة"></select>
+              <svg class="select-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+            </span>
+          </div>
+          <div class="control-group city-control">
+            <label for="city-select"><span><small>المدينة</small><b>اختاري مدينتك</b></span></label>
+            <span class="select-wrap"><select id="city-select" aria-label="اختاري المدينة"></select><svg class="select-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></span>
+          </div>
+          <input id="city-search" class="location-search" type="search" placeholder="ابحثي عن مدينة بالعربية أو الإنجليزية" aria-label="ابحثي عن مدينة">
+          <span class="control-divider" aria-hidden="true"></span>
+          <div class="control-group date-control">
+            <label for="date-select">
+              <span class="control-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="15" rx="2.5"/><path d="M7.5 3.5v4m9-4v4M4 10h16"/></svg></span>
+              <span><small>التاريخ</small><b>اختاري يومًا آخر</b></span>
+            </label>
+            <input id="date-select" type="date" aria-label="اختاري تاريخًا">
+            <p class="field-message" id="date-message" aria-live="polite"></p>
+          </div>
+          <span class="timezone-note"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.6"/><path d="M9 5v4l2.5 1.5"/></svg> بتوقيت القاهرة</span>
+        </section>
+
+        <div class="loading-strip" id="loading-status" role="status" aria-live="polite" hidden>
+          <span class="loading-spinner" aria-hidden="true"></span>
+          <span id="loading-message">جارٍ جلب مواقيت الصلاة…</span>
+        </div>
+
+        <section class="schedule-section" aria-labelledby="schedule-title">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">على مدار اليوم</p>
+              <h2 id="schedule-title">مواقيت الصلاة</h2>
+            </div>
+            <span class="schedule-caption" id="schedule-caption">المواعيد بالتوقيت المحلي</span>
+          </div>
+
+          <div class="error-card" id="error-card" role="alert" hidden>
+            <span class="error-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 2.8 19h18.4L12 3Z"/><path d="M12 9v4m0 3h.01"/></svg></span>
+            <div class="error-copy"><strong id="error-title">تعذّر تحميل المواقيت</strong><span id="error-message">تحققي من اتصالك بالإنترنت وحاولي مرة أخرى.</span></div>
+            <button class="retry-button" id="retry-button" type="button">حاولي مرة أخرى <span aria-hidden="true">↻</span></button>
+          </div>
+
+          <div class="schedule-skeleton" id="schedule-skeleton" aria-label="جارٍ تحميل المواقيت">
+            <div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div>
+            <div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div>
+          </div>
+          <div class="schedule-grid" id="schedule-grid" aria-label="مواقيت الصلاة لليوم" hidden></div>
+        </section>
+
+        <section class="daily-tools" aria-label="أدوات يومية">
+          <div class="section-heading"><div><p class="section-kicker">عباداتك بخصوصية</p><h2>مساحة يومك</h2></div><span class="schedule-caption">محفوظة على هذا الجهاز</span></div>
+          <div class="tools-grid">
+            <article class="tool-card"><div class="tool-heading"><span class="tool-icon">ذِكر</span><div><small>السبحة الإلكترونية</small><h3 id="dhikr-name">سبحان الله</h3></div></div><strong class="tasbih-count" id="tasbih-count">٠</strong><div class="tool-actions"><button id="tasbih-add" type="button">تسبيحة جديدة</button><button id="tasbih-reset" class="quiet-button" type="button">تصفير الجلسة</button></div><label class="compact-label" for="dhikr-select">الذكر</label><select id="dhikr-select"><option>سبحان الله</option><option>الحمد لله</option><option>الله أكبر</option><option>أستغفر الله</option><option>لا إله إلا الله</option><option>الصلاة على النبي</option></select><p class="daily-total">مجموع اليوم: <b id="tasbih-total">٠</b></p></article>
+            <article class="tool-card"><div class="tool-heading"><span class="tool-icon">١٧</span><div><small>الصلوات المفروضة</small><h3>متابعة اليوم</h3></div></div><p class="tracker-note">تسجيلك شخصي، والتطبيق لا يكتشف أداء الصلاة تلقائيًا.</p><div class="prayer-checklist" id="prayer-checklist"></div><p class="daily-total" id="prayer-progress">٠ من ١٧ ركعة مفروضة</p></article>
+            <article class="tool-card quran-progress-card"><div class="tool-heading"><span class="tool-icon">وِرد</span><div><small>ورد القرآن</small><h3>هدف قراءة يومي</h3></div></div><label class="compact-label" for="quran-goal">الصفحات المستهدفة</label><select id="quran-goal"><option value="1">صفحة واحدة</option><option value="2">صفحتان</option><option value="4">٤ صفحات</option><option value="10">نصف جزء تقريبًا</option><option value="20">جزء تقريبًا</option></select><label class="compact-label" for="quran-read">الصفحات المقروءة اليوم</label><input id="quran-read" type="number" min="0" max="604" value="0"><progress id="quran-progress" max="1" value="0"></progress><p class="daily-total" id="quran-summary">ابدئي بالقدر الذي يناسبك.</p></article>
+          </div>
+        </section>
+
+        <section class="quran-reader" aria-labelledby="quran-reader-title">
+          <div class="section-heading"><div><p class="section-kicker">نص قرآني من مصدر خارجي موثوق</p><h2 id="quran-reader-title">قارئ القرآن الكريم</h2></div></div>
+          <div class="reader-controls"><label for="surah-select">السورة</label><select id="surah-select"><option value="1">جارٍ تحميل فهرس السور…</option></select><button id="surah-prev" type="button">السورة السابقة</button><button id="surah-next" type="button">السورة التالية</button><button id="font-down" type="button" aria-label="تصغير الخط">أ−</button><button id="font-up" type="button" aria-label="تكبير الخط">أ+</button><select id="reader-theme" aria-label="ثيم القراءة"><option value="light">فاتح</option><option value="sepia">دافئ</option><option value="dark">داكن</option></select><button id="reader-fullscreen" type="button">وضع القراءة</button><button id="bookmark-verse" type="button">حفظ موضع القراءة</button></div>
+          <p id="reader-status" class="reader-status" role="status">حمّلي السورة لبدء القراءة.</p>
+          <div id="surah-text" class="surah-text" dir="rtl" aria-live="polite"></div>
+        </section>
+
+        <section class="daily-tools prayer-learning" aria-labelledby="learning-title" id="prayer-guide">
+          <div class="section-heading"><div><p class="section-kicker">دليل مبسّط للتعلّم</p><h2 id="learning-title">دليل الصلاة والطهارة</h2></div></div>
+          <div class="tools-grid">
+            <article class="tool-card"><div class="tool-heading"><span class="tool-icon">صلاة</span><div><small>خطوات الصلاة</small><h3>من التكبير إلى التسليم</h3></div></div><ol class="learning-list"><li><b>النية والتكبير:</b> يستقبل المصلي القبلة وينوي بقلبه ثم يقول: الله أكبر.</li><li><b>القيام والقراءة:</b> يقرأ الفاتحة في كل ركعة، وتضاف سورة أو آيات في الركعتين الأوليين. والجهر والإسرار بحسب الصلاة.</li><li><b>الركوع:</b> يكبّر ويركع مطمئنًا، ويقول: سُبْحَانَ رَبِّيَ الْعَظِيمِ.</li><li><b>الاعتدال:</b> يرفع قائلًا: سَمِعَ اللهُ لِمَنْ حَمِدَهُ، ثم: رَبَّنَا وَلَكَ الْحَمْدُ.</li><li><b>السجود والجلوس:</b> يسجد على الأعضاء السبعة ويقول: سُبْحَانَ رَبِّيَ الْأَعْلَى، ثم يجلس ويدعو: رَبِّ اغْفِرْ لِي، ثم يسجد ثانية.</li><li><b>التشهد والسلام:</b> يجلس للتشهد، ويصلي على النبي في التشهد الأخير ثم يسلّم. تفاصيل الهيئات والواجبات فيها مسائل فقهية بين المذاهب.</li></ol><p class="daily-total">عدد ركعات الفرض: الفجر ٢، الظهر ٤، العصر ٤، المغرب ٣، العشاء ٤. الجمعة ركعتان مع الخطبة بدل الظهر لمن تلزمه.</p><a class="source-link" href="https://sunnah.com/bukhari:631" target="_blank" rel="noreferrer">المصدر: صحيح البخاري، حديث ٦٣١ (صلّوا كما رأيتموني أُصلّي)</a></article>
+            <article class="tool-card"><div class="tool-heading"><span class="tool-icon">طهارة</span><div><small>قبل الصلاة</small><h3>الوضوء بإيجاز</h3></div></div><ol class="learning-list"><li>النية محلها القلب، والتسمية مستحبة عند جمهور العلماء، وفي حكمها تفصيل مذهبي.</li><li>غسل الكفين، ثم المضمضة والاستنشاق.</li><li>غسل الوجه، ثم اليدين إلى المرفقين، مع استيعاب العضو.</li><li>مسح الرأس والأذنين، ثم غسل القدمين إلى الكعبين.</li><li>مراعاة الترتيب والموالاة عند من يعدّهما فرضًا؛ وتفاصيل الفروض تختلف بين المذاهب.</li></ol><p class="daily-total">أصل صفة الوضوء في آية الوضوء: سورة المائدة، الآية ٦. لا إسراف في الماء.</p><a class="source-link" href="https://www.dar-alifta.org/ar/fatwa/details/16339/الاكتفاء-بالاغتسال-عن-الوضوء" target="_blank" rel="noreferrer">للتفصيل: دار الإفتاء المصرية</a></article>
+            <article class="tool-card"><div class="tool-heading"><span class="tool-icon">قيام</span><div><small>صلاة الجنازة</small><h3>أربع تكبيرات بلا ركوع</h3></div></div><ol class="learning-list"><li>يقف الإمام عند رأس الرجل ووسط المرأة في المشهور عند الفقهاء.</li><li>بعد الأولى يقرأ الفاتحة، وبعد الثانية يصلي على النبي ﷺ.</li><li>بعد الثالثة يدعو للميت، وبعد الرابعة يدعو دعاءً يسيرًا ثم يسلّم.</li><li>ليس فيها ركوع ولا سجود. لمن أدرك بعض التكبيرات تفصيل فقهي؛ يُسأل عنه أهل العلم في بلده.</li></ol><p class="daily-total">الدعاء للميت ثابت، ومنه: «اللهم اغفر له وارحمه»؛ الدعاء يغيّر ضميره بحسب المتوفى.</p><a class="source-link" href="https://sunnah.com/muslim:963a" target="_blank" rel="noreferrer">المصدر: صحيح مسلم، كتاب الجنائز</a></article>
+          </div>
+          <div class="guide-grid" id="expanded-prayer-guides"></div>
+          <p class="learning-caveat">هذا محتوى تعليمي مختصر وليس فتوى. بعض تفاصيل الصلاة والطهارة وصلاة الجنازة محل اختلاف معتبر بين المذاهب؛ يُرجع في التطبيق العملي إلى عالم موثوق أو جهة إفتاء معتمدة.</p>
+        </section>
+
+        <section class="daily-tools" id="purification"><div class="section-heading"><div><p class="section-kicker">الطهارة</p><h2>الوضوء والغسل والتيمم</h2></div></div><div class="guide-grid" id="purification-guides"></div></section>
+        <section class="daily-tools" id="recitations"><div class="section-heading"><div><p class="section-kicker">مكتبة نصوص الصلاة</p><h2>ماذا أقرأ في الصلاة؟</h2></div></div><input class="guide-search" id="recitation-search" type="search" placeholder="ابحثي في النصوص والمعاني" aria-label="ابحثي في أذكار الصلاة"><div class="guide-grid" id="recitation-library"></div></section>
+        <section class="daily-tools" id="adhkar"><div class="section-heading"><div><p class="section-kicker">نصوص مأثورة مع مصادرها</p><h2>أذكار وأدعية</h2></div></div><div class="guide-grid" id="adhkar-library"></div></section>
+      </main>
+
+      <footer class="footer">
+        <a class="footer-brand" href="./">مواقيت<span>.</span></a>
+        <p>وقتٌ للصلاة، وسكينةٌ للقلب.</p>
+        <a class="api-credit" href="https://aladhan.com/prayer-times-api" target="_blank" rel="noreferrer">مصدر المواقيت: Aladhan API <span aria-hidden="true">↗</span></a>
+      </footer>
+    </div>
+    <noscript><p class="noscript-message">يلزم تفعيل JavaScript لعرض مواقيت الصلاة.</p></noscript>
+  </body>
+</html>
